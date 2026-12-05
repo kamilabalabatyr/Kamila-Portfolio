@@ -1,0 +1,64 @@
+classDiagram
+    direction LR
+    class index_html {
+      <<page>>
+      header: nav + KZ/RU/EN switcher
+      sections: hero, about, experience, projects,
+      skills, education, beyond, usa, moments, future, contact
+      data-i18n / data-i18n-alt / data-i18n-aria
+    }
+    class styles_css {
+      <<stylesheet>>
+      design tokens (--paper, --ink, --accent)
+      mobile-first layout, 3D transforms
+      .anim start states, reduced-motion rules
+    }
+    class main_js {
+      <<script>>
+      1 Language: detectLang() loadDict() applyDict() setLang()
+      2 Menu  3 ActiveNav  4 BackToTop
+      5 Animations: hero portal, USA ring, reveals
+      6 HobbyVideo  7 BadgePendulum
+      8 Avatar: faceSwitcher() emoByCursor()
+    }
+    class i18n_json {
+      <<data>>
+      en.json (source of keys)
+      ru.json
+      kk.json
+    }
+    class images {
+      <<assets>>
+      WebP photos, EXIF stripped
+      avatar-*.webp (6 emotions)
+      hobby-dombyra.mp4/.webm
+    }
+    class GSAP_CDN {
+      <<external>>
+      gsap 3.12.5 + ScrollTrigger (cdnjs)
+    }
+    class GoogleFonts {
+      <<external>>
+      Oswald, Inter
+    }
+    class htaccess {
+      <<server config>>
+      HTTPS redirect, ErrorDocument 404, -Indexes
+    }
+    class page_404 {
+      <<page>>
+      trilingual not-found page
+    }
+    class localStorage {
+      <<browser>>
+      kb-lang
+    }
+    index_html --> styles_css : link
+    index_html --> main_js : defer
+    index_html --> GoogleFonts : link
+    index_html --> GSAP_CDN : defer (optional)
+    main_js --> i18n_json : fetch
+    main_js --> localStorage : read/write
+    main_js ..> GSAP_CDN : uses if loaded
+    index_html --> images : img/video
+    htaccess --> page_404 : ErrorDocument

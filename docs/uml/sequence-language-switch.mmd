@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (index.html)
+    participant M as main.js (i18n module)
+    participant LS as localStorage
+    participant S as Web server (InfinityFree)
+    participant G as GSAP ScrollTrigger
+
+    V->>B: opens https://kamilabalabatyr.infinityfreeapp.com/?lang=kk
+    B->>M: DOMContentLoaded (deferred script)
+    M->>M: detectLang(): ?lang → localStorage "kb-lang" → navigator.language → "en"
+    M->>S: fetch i18n/kk.json
+    S-->>M: 200 JSON (flat key → string)
+    M->>B: applyDict(): text, alt, aria-label, <title>, meta, <html lang="kk">
+    M->>G: initAnimations() (only if GSAP loaded and no reduced motion)
+    V->>B: clicks "RU" in the header
+    B->>M: setLang("ru")
+    M->>M: remember window.scrollY
+    M->>S: fetch i18n/ru.json (cached after first load)
+    S-->>M: 200 JSON
+    M->>B: applyDict() + aria-pressed on RU button
+    M->>LS: setItem("kb-lang", "ru")
+    M->>B: history.replaceState(?lang=ru)
+    M->>G: dispatch "langchange" → rebuild split name, ScrollTrigger.refresh()
+    M->>B: restore scroll position
+    alt JSON fails to load
+        M->>B: fall back to en.json / English text in HTML, no error shown
+    end
