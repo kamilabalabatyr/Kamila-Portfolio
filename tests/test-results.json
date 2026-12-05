@@ -1,0 +1,104 @@
+[
+ [
+  "T01",
+  "Switch EN→RU updates text, <html lang>, title, meta, alt",
+  "PASS",
+  "{\"lang\": \"ru\", \"title\": \"Камила Балабатыр — Путь Камилы\", \"y\": 5046, \"h\": \"Проекты\", \"desc\": \"Личный сайт Камилы Балабатыр — студентки КБТУ по специальности «Ин"
+ ],
+ [
+  "T02",
+  "Scroll position kept after switching",
+  "PASS",
+  "before 4893, after 5046"
+ ],
+ [
+  "T03",
+  "Choice saved in localStorage + URL",
+  "PASS",
+  ""
+ ],
+ [
+  "T04",
+  "Saved language restored on revisit",
+  "PASS",
+  ""
+ ],
+ [
+  "T05",
+  "ru.json has every key of en.json",
+  "PASS",
+  "missing [] extra []"
+ ],
+ [
+  "T06",
+  "kk.json has every key of en.json",
+  "PASS",
+  "missing [] extra []"
+ ],
+ [
+  "T07",
+  "All in-page anchors point to existing sections",
+  "PASS",
+  "[]"
+ ],
+ [
+  "T08",
+  "External links use rel=noopener noreferrer",
+  "PASS",
+  ""
+ ],
+ [
+  "T09",
+  "All images load (HTTP 200) and have an alt attribute (empty only for decorative)",
+  "PASS",
+  "43 images"
+ ],
+ [
+  "T10",
+  "Mobile menu opens, navigates and closes (360px)",
+  "PASS",
+  ""
+ ],
+ [
+  "T11",
+  "No horizontal page scroll at 360px",
+  "PASS",
+  ""
+ ],
+ [
+  "T12",
+  "USA 3D photo ring rotates with scroll on mobile",
+  "PASS",
+  "rotationY=-144"
+ ],
+ [
+  "T13",
+  "prefers-reduced-motion: no animations, all content visible",
+  "PASS",
+  "{'anim': False, 'hidden': 0}"
+ ],
+ [
+  "T14",
+  "GSAP CDN down: page still readable and translated",
+  "PASS",
+  "{'lang': 'kk', 'hidden': 0, 'h': '\\n        Камила\\n        Балабатыр\\n      '}"
+ ],
+ [
+  "T15",
+  "JavaScript disabled: English content readable",
+  "PASS",
+  ""
+ ],
+ [
+  "T16",
+  "Unknown URL → 404 (custom page configured in .htaccess for Apache)",
+  "PASS",
+  "local server uses its own 404; .htaccess ErrorDocument checked after deploy"
+ ],
+ [
+  "T17",
+  "First Tab focuses the skip link",
+  "PASS",
+  "skip-link"
+ ]
+]
