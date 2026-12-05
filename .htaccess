@@ -1,4 +1,4 @@
-# Kamila's Journey — Apache config for InfinityFree
+# Kamila's Journey — Apache config for InfinityFree.
 
 # Force HTTPS (InfinityFree sits behind a proxy, so also check X-Forwarded-Proto)
 <IfModule mod_rewrite.c>
