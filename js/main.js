@@ -589,6 +589,23 @@
     }
   })();
 
+  /* ---------- 9. EXPERIENCE LINE + LANGUAGE BARS (v1.1) ---------- */
+  (function sectionExtras() {
+    const tl = document.querySelector(".experience .timeline");
+    // the accent line (CSS ::after, scaled by --fill) "draws" itself while you scroll
+    if (tl && window.gsap && window.ScrollTrigger && !still) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.fromTo(tl, { "--fill": 0 }, { "--fill": 1, ease: "none",
+        scrollTrigger: { trigger: tl, start: "top 75%", end: "bottom 60%", scrub: true } });
+    }
+    const bars = document.querySelector(".lang-bars");
+    if (bars && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en, obs) {
+        if (en[0].isIntersecting) { bars.classList.add("is-on"); obs.disconnect(); }
+      }, { threshold: 0.4 }).observe(bars);
+    } else if (bars) { bars.classList.add("is-on"); }
+  })();
+
   /* ---------- START ---------- */
   // Translate first, then build the animations on the final text
   setLang(detectLang(), { initial: true }).then(initAnimations);
