@@ -344,7 +344,7 @@ main { counter-reset: sec; }
 .badge-stage { display: flex; flex-direction: column; align-items: center; min-height: 600px; position: relative; }
 .badge-swing { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; will-change: transform; }
 .lanyard { width: 34px; height: 170px; background: var(--accent); overflow: hidden; display: flex; justify-content: center; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); }
-.lanyard span { writing-mode: vertical-rl; font: 600 .62rem var(--sans); letter-spacing: .25em; color: var(--paper); white-space: nowrap; padding-top: .6rem; }
+.lanyard span { writing-mode: vertical-rl; font: 600 .62rem var(--sans); letter-spacing: .25em; color: #fff; white-space: nowrap; padding-top: .6rem; }
 .badge { border: 0; padding: 0; background: none; cursor: grab; perspective: 1200px; margin-top: -10px; touch-action: none; font: inherit; color: inherit; }
 .badge:active { cursor: grabbing; }
 .badge__inner { position: relative; display: block; width: 260px; height: 380px; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
@@ -364,7 +364,7 @@ main { counter-reset: sec; }
 .badge__bar { margin-top: auto; width: 80%; height: 26px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px, transparent 7px 9px); }
 .badge__qr { width: 160px; height: 160px; background: #fff; padding: 10px; border-radius: 8px; }
 .badge__scan { font-family: var(--display); font-size: 1.5rem; text-transform: uppercase; margin-top: .6rem; }
-.badge-hint { margin-top: 1.2rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.badge-hint { margin-top: 1.2rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 
 /* ================= AVATAR WITH EMOTIONS ================= */
 
@@ -392,7 +392,7 @@ main { counter-reset: sec; }
 /* ---------- 08. Contact finale: avatar with real emotions ---------- */
 .contact { background: var(--ink); color: var(--paper); overflow: hidden; padding-top: clamp(3rem, 8vw, 6rem); }
 .contact__stage { position: relative; display: grid; justify-items: center; align-content: end; min-height: min(88vh, 860px); perspective: 1200px; }
-.contact__kicker { position: absolute; top: 0; left: 0; right: 0; margin: 0; text-align: center; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.contact__kicker { position: absolute; top: 0; left: 0; right: 0; margin: 0; text-align: center; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: #E8735F; font-weight: 700; }
 .contact__hello { position: absolute; top: 1.8rem; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--display); font-weight: 700; text-transform: uppercase; line-height: .86; letter-spacing: -.01em; font-size: clamp(3.6rem, 15.5vw, 16rem); color: #E9E4DB; z-index: 0; pointer-events: none; padding: 0 2vw; }
 .avatar { position: relative; z-index: 1; margin: 0; width: min(96vw, 680px); cursor: pointer; transform-style: preserve-3d; will-change: transform; }
 .avatar::before { content: ""; position: absolute; left: 10%; right: 10%; top: 18%; bottom: 0; background: radial-gradient(closest-side, rgba(200,70,58,.55), rgba(200,70,58,0)); filter: blur(30px); z-index: -1; }
